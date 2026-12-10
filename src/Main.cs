@@ -15,6 +15,7 @@ namespace Mods.BattletechUCU.SkirmishCoop
         public static void Init(string modDirectory, string settingsJson)
         {
             Log.Open(Path.Combine(modDirectory, "Mods.BattletechUCU.SkirmishCoop.log"));
+            ShopAmmo.Install();
             var a = (AssemblyInformationalVersionAttribute)Attribute.GetCustomAttribute(typeof(Main).Assembly, typeof(AssemblyInformationalVersionAttribute));
             // Phase 1 (docs\design.md): a skirmish the host starts while their party is connected becomes UCU's co-op
             // battle. The co-op core (CampaignCoop / CareerCoop) gathers the party and checks this flag (SkirmishGatePatch).
