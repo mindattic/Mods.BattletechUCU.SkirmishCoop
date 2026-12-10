@@ -1,0 +1,9 @@
+# Mods.BattletechUCU.SkirmishCoop
+
+**Skirmish for a party** in [BATTLETECH UCU](https://github.com/BATTLETECH-Unofficial-Community-Update/BattleTech-UCU): everything regular skirmish allows, with the party's members assigned to any team, so friends can play together, against each other, or both.
+
+One of the BattletechUCU mods, which replace the game's multiplayer piece by piece: **CampaignCoop**, **CareerCoop** and **SkirmishCoop**, one per mode, installed in any combination, plus **BattleLog** and **Armory**. All build on [Mods.BattletechUCU.Shared](https://github.com/mindattic/Mods.BattletechUCU.Shared).
+
+**Status: planned.** This release loads and changes nothing yet.
+
+Install: unzip `dist/SkirmishCoop.<UCU release>.zip` into `BATTLETECH-UCU\Mods\`, or run `build.ps1` (it clones Shared beside this folder if missing).

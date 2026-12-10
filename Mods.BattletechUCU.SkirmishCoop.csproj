@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SkirmishCoop: regular skirmish for a party, with party members assigned to any team. Built by
+       Mods.BattletechUCU.Shared's build\Mod.targets; Shared's src\Common (log, settings) is compiled in.
+       Build and install: build.ps1. Needs Shared beside this folder (build.ps1 clones it if missing). -->
+  <PropertyGroup>
+    <ModName>Mods.BattletechUCU.SkirmishCoop</ModName>
+    <SharedParts></SharedParts>
+    <SharedRepo Condition="'$(SharedRepo)' == ''">$(MSBuildProjectDirectory)\..\Mods.BattletechUCU.Shared</SharedRepo>
+  </PropertyGroup>
+  <Import Project="$(SharedRepo)\build\Mod.targets" />
+</Project>

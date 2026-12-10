@@ -1,0 +1,12 @@
+{
+  "Name": "Mods.BattletechUCU.SkirmishCoop",
+  "Enabled": true,
+  "Version": "2.4.4-5B",
+  "Description": "SkirmishCoop for BATTLETECH UCU: skirmish as in the game, for a party of friends, with each party member assigned to any team. Planned: this release adds nothing yet. Works alone or with any other BattletechUCU mod.",
+  "Author": "mindattic",
+  "Website": "https://github.com/mindattic/Mods.BattletechUCU.SkirmishCoop",
+  "DLL": "Mods.BattletechUCU.SkirmishCoop.dll",
+  "DLLEntryPoint": "Mods.BattletechUCU.SkirmishCoop.Main.Init",
+  "DependsOn": [],
+  "Settings": {}
+}
