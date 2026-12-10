@@ -38,8 +38,27 @@ A skirmish launched from the party is a co-op battle (`IsCoopCombat`) with every
 6. **Determinism:**
    - Nothing decides on only one player's game. Every choice goes through UCU's co-op order stream, as in Campaign co-op.
 
+## Phase 1 as built (2026-12-10, from UCU 2.4.5-5B's code; not yet played)
+- **Host side:**
+  - The skirmish screen (`SkirmishSettings_Beta.LaunchMap`) calls `Contract.Accept()`, which publishes `ReportContractAcceptedMessage`.
+  - UCU's `NetworkGameInstance.OnReportContractAccepted` turns that into a co-op battle when the host's campaign session is up (`IsCampaignHost`, `HasCoopUnitMapSource`).
+  - `BeginCoopContract` builds the unit map from the Player 1 lance, sends `MatchLaunchReady`, and sends every guest `StartGame` with the contract.
+  - During co-op combat `TeamGUID` is Player 1's (`bf40fd39-...`), which is also the skirmish screen's player lance.
+- **Guest side:** `GameContractModule.HandleMessage(StartGame)` launches the contract. Its `LaunchContract` already handles skirmish contracts (`IsSkirmish`), because UCU's 1v1 multiplayer skirmish uses the same message.
+- **Session:** the party's session stays up at the main menu (`CampaignSessionHost.Update` returns while there's no simulation; nothing closes it). CampaignCoop or CareerCoop gathers the party.
+- **The gate:**
+  - Shared's `SkirmishGatePatch` lets that happen only when SkirmishCoop sets `ModFlags.SkirmishCoop`.
+  - Without SkirmishCoop, the handler is skipped for skirmish contracts, so the host plays alone and the rule "a mode without its co-op mod plays as in the game" holds.
+  - Campaign and career contracts are untouched.
+- **To check in the game:**
+  1. Load a campaign and get a friend connected, or turn on Impersonate Player.
+  2. Quit to the main menu and start Skirmish.
+  3. Check the guest is pulled into the battle with the host's lance.
+  4. Check who commands which Mech (UCU's `ResolveSlotOwners`; the seat plan isn't applied in Skirmish yet).
+  5. Check the guest's `ActiveSession.Settings` (the campaign session's `LobbySettings`, maybe null) doesn't break a skirmish setting such as the turn limit.
+
 ## Phases
-1. **All players on one team against the AI, in Skirmish.** This is Campaign co-op's battle in Skirmish's lobby, and the smallest step: no new team logic.
+1. **All players on one team against the AI, in Skirmish (built, not yet played).** This is Campaign co-op's battle in Skirmish's lobby, and the smallest step: no new team logic.
 2. **Players against the AI and each other, with shared vision.** This adds the `AITeam` skip and the any-team command check.
 3. **Per-team vision (fog per player).**
 
