@@ -10,7 +10,7 @@ One of the BattletechUCU mods (CampaignCoop, CareerCoop, SkirmishCoop, BattleLog
 - Every player installs the same BattletechUCU mods (the guest's game names any difference when they join).
 
 ## Install
-Unzip `dist/SkirmishCoop.2.4.6-5B.zip` into `BATTLETECH-UCU\Mods\`, or run `build.ps1` (it clones Shared beside this folder if missing).
+Unzip `dist/Mods.BattletechUCU.SkirmishCoop.2.4.6-5B.zip` into `BATTLETECH-UCU\Mods\`, or run `build.ps1` (it clones Shared beside this folder if missing).
 
 ## Play
 1. Host: load a Campaign or Career save and invite your friends with Steam's Invite to Game.
