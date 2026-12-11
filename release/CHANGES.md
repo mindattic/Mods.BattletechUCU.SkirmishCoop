@@ -1,5 +1,8 @@
 # Changes
 
+## v2.4.6-5B (for UCU 2.4.6-5B, 2026-12-11)
+- Built for UCU 2.4.6-5B (a launcher and graphics release). Its game code was compared with 2.4.5-5B: nothing the mods use changed, so no code changed.
+
 ## v2.4.5-5B (2026-12-10)
 - Rebuilt with BattletechUCU Shared's co-op fixes (the party SkirmishCoop uses is gathered by CampaignCoop or CareerCoop).
 

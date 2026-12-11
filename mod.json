@@ -1,7 +1,7 @@
 {
   "Name": "Mods.BattletechUCU.SkirmishCoop",
   "Enabled": true,
-  "Version": "2.4.5-5B",
+  "Version": "2.4.6-5B",
   "Description": "SkirmishCoop for BATTLETECH UCU: skirmish as in the game, for a party of friends. Phase 1: a skirmish the host starts with their party connected (gathered by CampaignCoop or CareerCoop) is a co-op battle, all players on one team against the AI; not yet tried in a game. Without SkirmishCoop, Skirmish plays alone as in the game.",
   "Author": "mindattic",
   "Website": "https://github.com/mindattic/Mods.BattletechUCU.SkirmishCoop",

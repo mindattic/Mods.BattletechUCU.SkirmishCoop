@@ -5,12 +5,12 @@
 One of the BattletechUCU mods (CampaignCoop, CareerCoop, SkirmishCoop, BattleLog, Armory, BattleMechs), each working alone or in any combination. Built on [Mods.BattletechUCU.Shared](https://github.com/mindattic/Mods.BattletechUCU.Shared).
 
 ## Requirements
-- BATTLETECH UCU 2.4.5-5B with Mod support (ModTek).
+- BATTLETECH UCU 2.4.6-5B with Mod support (ModTek).
 - **CampaignCoop or CareerCoop**: they gather the party. SkirmishCoop has no party of its own.
 - Every player installs the same BattletechUCU mods (the guest's game names any difference when they join).
 
 ## Install
-Unzip `dist/SkirmishCoop.2.4.5-5B.zip` into `BATTLETECH-UCU\Mods\`, or run `build.ps1` (it clones Shared beside this folder if missing).
+Unzip `dist/SkirmishCoop.2.4.6-5B.zip` into `BATTLETECH-UCU\Mods\`, or run `build.ps1` (it clones Shared beside this folder if missing).
 
 ## Play
 1. Host: load a Campaign or Career save and invite your friends with Steam's Invite to Game.
@@ -27,4 +27,4 @@ Design, what UCU has today and the phases: [docs/design.md](docs/design.md).
 
 ## NexusMods
 
-The NexusMods page is in [`nexus/`](nexus/): `summary.txt` (the short summary) and `description.bbcode` (the page). Requirement: BATTLETECH UCU 2.4.5-5B with Mod support.
+The NexusMods page is in [`nexus/`](nexus/): `summary.txt` (the short summary) and `description.bbcode` (the page). Requirement: BATTLETECH UCU 2.4.6-5B with Mod support.
