@@ -65,3 +65,8 @@ A skirmish launched from the party is a co-op battle (`IsCoopCombat`) with every
 ## Risks
 - UCU's desync detector (`CoopDesyncDetector`) compares the games each turn. A player-commanded unit on an AI team must leave no trace of AI thinking on one side.
 - The 1v1 multiplayer skirmish stays as UCU makes it. SkirmishCoop is entered from COOP only (pause-and-hide: without SkirmishCoop, Skirmish is untouched).
+
+## Step 1 as built (2026-12-10): the team plan
+- COOP > PLAYERS > TEAMS (shown only with SkirmishCoop installed): the host puts each seat on Team 1 or Team 2; guests see it read-only. All on Team 1 is co-op against the AI; any split is player against player.
+- Shared: `CoopRules.TeamOf/NewTeamPlan/EncodeTeams/DecodeTeams/SkirmishTeamsText` (tested in `SkirmishTeamsTests`), `SkirmishTeams` keeps the host's plan and sends it to every guest (`ccoop|teams|v1|1,2,1,2`), also whenever the seats are sent.
+- Not yet used in battle: a skirmish still launches as co-op against the AI. Steps 2-6 (launch payload, command on any team, AI skipping player units, per-player fog) are next.
