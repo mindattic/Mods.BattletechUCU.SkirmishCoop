@@ -2,7 +2,7 @@
 
 **Skirmish for your co-op party** in [BATTLETECH UCU](https://github.com/BATTLETECH-Unofficial-Community-Update/BattleTech-UCU). With your friends connected, the skirmish the host starts is a co-op battle: the whole party against the AI.
 
-One of the BattletechUCU mods (CampaignCoop, CareerCoop, SkirmishCoop, BattleLog, Armory, ISMechs, ClanMechs), each working alone or in any combination. Built on [Mods.BattletechUCU.Shared](https://github.com/mindattic/Mods.BattletechUCU.Shared).
+One of the BattletechUCU mods (CampaignCoop, CareerCoop, SkirmishCoop, BattleLog, Armory, BattleMechs), each working alone or in any combination. Built on [Mods.BattletechUCU.Shared](https://github.com/mindattic/Mods.BattletechUCU.Shared).
 
 ## Requirements
 - BATTLETECH UCU 2.4.5-5B with Mod support (ModTek).
