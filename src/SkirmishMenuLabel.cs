@@ -29,7 +29,12 @@ namespace Mods.BattletechUCU.SkirmishCoop
                 var menu = Traverse.Create(__instance).Field("_skirmishMenu").GetValue<UnityEngine.GameObject>();
                 if (menu == null || !menu.activeInHierarchy) return;
                 Type text = AccessTools.TypeByName("BattleTech.UI.TMProWrapper.LocalizableText");
-                MethodInfo set = AccessTools.Method(text, "SetText", new[] { typeof(string), typeof(object[]) });
+                MethodInfo set = text == null ? null : AccessTools.Method(text, "SetText", new[] { typeof(string), typeof(object[]) });
+                if (set == null)
+                {
+                    if (!done) { done = true; Log.Info("skirmish menu: LocalizableText.SetText not found; MULTIPLAYER keeps its name"); }
+                    return;
+                }
                 bool found = false;
                 foreach (UnityEngine.Transform t in menu.GetComponentsInChildren<UnityEngine.Transform>(true))
                 {
