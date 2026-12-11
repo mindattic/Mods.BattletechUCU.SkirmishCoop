@@ -20,6 +20,8 @@ namespace Mods.BattletechUCU.SkirmishCoop
             // Phase 1 (docs\design.md): a skirmish the host starts while their party is connected becomes UCU's co-op
             // battle. The co-op core (CampaignCoop / CareerCoop) gathers the party and checks this flag (SkirmishGatePatch).
             ModFlags.Set(ModFlags.SkirmishCoop);
+            try { SkirmishMenuLabel.Install(new HarmonyLib.Harmony("mindattic.Mods.BattletechUCU.SkirmishCoop")); }
+            catch (Exception e) { Log.Error("skirmish menu: patch failed; MULTIPLAYER keeps its name", e); }
             Log.Info("Mods.BattletechUCU.SkirmishCoop loaded v" + (a?.InformationalVersion ?? "?") + ": phase 1, a skirmish started with your party connected is co-op"
                      + " (the party is gathered by CampaignCoop or CareerCoop)");
         }
