@@ -1,0 +1,1 @@
+Skirmish for your BATTLETECH UCU co-op party: with your friends connected, the skirmish the host starts is a co-op battle, everyone against the AI. Needs CampaignCoop or CareerCoop to gather the party.

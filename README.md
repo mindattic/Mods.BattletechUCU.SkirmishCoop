@@ -1,13 +1,30 @@
 # Mods.BattletechUCU.SkirmishCoop
 
-Design and what UCU has today: [docs/design.md](docs/design.md) (phase 1: the whole party on one team against the AI in Skirmish).
+**Skirmish for your co-op party** in [BATTLETECH UCU](https://github.com/BATTLETECH-Unofficial-Community-Update/BattleTech-UCU). With your friends connected, the skirmish the host starts is a co-op battle: the whole party against the AI.
 
-**Skirmish for a party** in [BATTLETECH UCU](https://github.com/BATTLETECH-Unofficial-Community-Update/BattleTech-UCU): everything regular skirmish allows, with the party's members assigned to any team, so friends can play together, against each other, or both.
+One of the BattletechUCU mods (CampaignCoop, CareerCoop, SkirmishCoop, BattleLog, Armory, ISMechs, ClanMechs), each working alone or in any combination. Built on [Mods.BattletechUCU.Shared](https://github.com/mindattic/Mods.BattletechUCU.Shared).
 
-One of the BattletechUCU mods, which replace the game's multiplayer piece by piece: **CampaignCoop**, **CareerCoop** and **SkirmishCoop**, one per mode, installed in any combination, plus **BattleLog** and **Armory**. All build on [Mods.BattletechUCU.Shared](https://github.com/mindattic/Mods.BattletechUCU.Shared).
+## Requirements
+- BATTLETECH UCU 2.4.5-5B with Mod support (ModTek).
+- **CampaignCoop or CareerCoop**: they gather the party. SkirmishCoop has no party of its own.
+- Every player installs the same BattletechUCU mods (the guest's game names any difference when they join).
 
-**Status: planned.** This release loads and changes nothing yet.
+## Install
+Unzip `dist/SkirmishCoop.2.4.5-5B.zip` into `BATTLETECH-UCU\Mods\`, or run `build.ps1` (it clones Shared beside this folder if missing).
 
-Install: unzip `dist/SkirmishCoop.<UCU release>.zip` into `BATTLETECH-UCU\Mods\`, or run `build.ps1` (it clones Shared beside this folder if missing).
+## Play
+1. Host: load a Campaign or Career save and invite your friends with Steam's Invite to Game.
+2. Quit to the main menu. The party stays connected.
+3. Main menu > SKIRMISH, pick the map and lances, launch. Every friend is pulled into the battle with you.
 
-**Phase 1 (built, not yet played):** with your party connected (CampaignCoop or CareerCoop gathers it), a skirmish the host starts is a co-op battle, everyone on one team against the AI. Details: [docs/design.md](docs/design.md).
+Without SkirmishCoop, Skirmish plays as in the game: the host plays alone.
+
+## PVP\COOP and teams
+- The Skirmish menu's multiplayer button reads **PVP\COOP**. It is UCU's own one-against-one skirmish, unchanged.
+- **COOP > PLAYERS > TEAMS**: the host puts each seat on Team 1 or Team 2, and every player sees the plan. It is not yet used in battle: a party skirmish starts as the whole party against the AI. Team battles are the next phases.
+
+Design, what UCU has today and the phases: [docs/design.md](docs/design.md).
+
+## NexusMods
+
+The NexusMods page is in [`nexus/`](nexus/): `summary.txt` (the short summary) and `description.bbcode` (the page). Requirement: BATTLETECH UCU 2.4.5-5B with Mod support.
