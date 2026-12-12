@@ -1,5 +1,7 @@
 # Mods.BattletechUCU.SkirmishCoop
 
+> **Archived (2026-12-11):** CampaignCoop, CareerCoop and SkirmishCoop are now one mod, **[Mods.BattletechUCU.SeamlessCoop](https://github.com/mindattic/Mods.BattletechUCU.SeamlessCoop)**. Install it instead and delete the `Mods.BattletechUCU.SkirmishCoop` folder from `BATTLETECH-UCU\Mods`.
+
 **Skirmish for your co-op party** in [BATTLETECH UCU](https://github.com/BATTLETECH-Unofficial-Community-Update/BattleTech-UCU). With your friends connected, the skirmish the host starts is a co-op battle: the whole party against the AI.
 
 One of the BattletechUCU mods (CampaignCoop, CareerCoop, SkirmishCoop, BattleLog, Weapons, BattleMechs), each working alone or in any combination. Built on [Mods.BattletechUCU.Shared](https://github.com/mindattic/Mods.BattletechUCU.Shared).
