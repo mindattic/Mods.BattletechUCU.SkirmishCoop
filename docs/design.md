@@ -70,3 +70,29 @@ A skirmish launched from the party is a co-op battle (`IsCoopCombat`) with every
 - COOP > PLAYERS > TEAMS (shown only with SkirmishCoop installed): the host puts each seat on Team 1 or Team 2; guests see it read-only. All on Team 1 is co-op against the AI; any split is player against player.
 - Shared: `CoopRules.TeamOf/NewTeamPlan/EncodeTeams/DecodeTeams/SkirmishTeamsText` (tested in `SkirmishTeamsTests`), `SkirmishTeams` keeps the host's plan and sends it to every guest (`ccoop|teams|v1|1,2,1,2`), also whenever the seats are sent.
 - Not yet used in battle: a skirmish still launches as co-op against the AI. Steps 2-6 (launch payload, command on any team, AI skipping player units, per-player fog) are next.
+
+## Skirmish from the ship (2026-12-11, owner's choice; drop in, drop out)
+- **Why:** a co-op Skirmish must let a friend join, drop and rejoin at any time, as every Campaign and Career battle
+  does. UCU's party hosting only runs with a campaign loaded: `CampaignSessionHost.OpenInternal` throws without a
+  `SimGameState`, `CampaignSessionHost.Update` (pumps, reconcile, rejoins) returns while `Simulation == null`, and the
+  snapshot a joiner gets (`SerializeSnapshot`) is built from `game.Simulation`. A skirmish started from the main menu has
+  no campaign, so nobody could ever join it (not even after quitting a hosted campaign: the session stops updating).
+- **What:** COOP > PLAYERS > SKIRMISH on the ship (host; shown with SkirmishCoop installed) lists the skirmish maps
+  (`MetadataDatabase.GetReleasedMapsAndEncounters`, as `SkirmishMapModule`) with LAUNCH (click twice). Shared's
+  `ShipSkirmish` launches it as UCU's `SkirmishSettings_Beta.LaunchMap` does (a skirmish `Contract`, the lances, `Accept`,
+  `LaunchContract`), after hosting if nobody hosts: `Accept` makes it a co-op battle (`OnReportContractAccepted`,
+  `SkirmishGatePatch`), so everyone joins and rejoins as in a contract.
+- **Lances:** the party's: the last mission's Mechs and MechWarriors (`SimGameState.LastUsedMechs/LastUsedPilots`, else
+  the bay in order), up to four, as copies (`new MechDef(def, def.GUID)`, `PilotDef` copy) so the campaign is never
+  touched. The AI's: for each party Mech the stock skirmish Mech closest in tonnage (`MechValidationRules.MechIsValidForSkirmish`,
+  not `unit_unlocked`), with skirmish MechWarriors, picked the same way on every game.
+- **Afterwards:** `SimGameState.ResolveCompleteContract` needs `Contract.Override`, which a skirmish lacks, so
+  `SkirmishNeverResolvedPatch` never hands it a ship skirmish (no pay, damage, injuries or XP reach the campaign;
+  `Contract.CompleteContract` already skips non-campaign contracts). The skirmish results screen's CONTINUE
+  (`AAR_SkirmishResult_Screen.OnCompleted`, which loads the main menu) goes back to the ship instead
+  (`SkirmishBackToShipPatch`, as `MissionResults.ConfirmResults` does for a contract).
+- **To check in the game:** host on the ship, COOP > PLAYERS > SKIRMISH > LAUNCH; a friend joins mid-battle; win; CONTINUE
+  returns everyone to the ship with the campaign unchanged (C-Bills, Mechs, MechWarriors). Guests' results screens follow
+  UCU's co-op results flow (`CampaignMissionViews.ShowResult`): check they reach the ship too.
+- The main menu's Skirmish stays UCU's own (single player and 1v1 multiplayer).
+
